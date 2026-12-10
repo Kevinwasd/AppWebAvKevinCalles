@@ -1,5 +1,8 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Song.aspx.cs" Inherits="WebAppPoliMusicV4.Song" %>
+﻿<%@ Page Title="" Async="true" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Song.aspx.cs" Inherits="WebAppPoliMusicV4.Song" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
+    Datos obtenidos de llamada a servicio REST + XML
+    <asp:GridView ID="gridViewSongRestXml" runat="server"></asp:GridView>
+    <hr />
     Datos obtenidos de llamada a servicio SOAP + XML
     <asp:GridView ID="gridViewSong" runat="server"></asp:GridView>
     <hr />

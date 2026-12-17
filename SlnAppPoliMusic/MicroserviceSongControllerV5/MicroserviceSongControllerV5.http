@@ -1,0 +1,59 @@
+@MicroserviceSongControllerV5_HostAddress = http://localhost:5168
+
+### 1. Listar todas las canciones
+GET {{MicroserviceSongControllerV5_HostAddress}}/api/songs
+Accept: application/json
+
+### 2. Consultar una canción por ID
+GET {{MicroserviceSongControllerV5_HostAddress}}/api/songs/1
+Accept: application/json
+
+### 3. Consultar una canción inexistente (404)
+GET {{MicroserviceSongControllerV5_HostAddress}}/api/songs/999999
+Accept: application/json
+
+### 4. Registrar una nueva canción (201)
+POST {{MicroserviceSongControllerV5_HostAddress}}/api/songs
+Content-Type: application/json
+
+{
+  "songName": "Nueva Cancion",
+  "songPath": "../songFiles/nueva-cancion.mp3",
+  "plays": 0
+}
+
+### 5. Actualizar una canción existente (204)
+PUT {{MicroserviceSongControllerV5_HostAddress}}/api/songs/1
+Content-Type: application/json
+
+{
+  "songName": "Adventure (Remastered)",
+  "songPath": "../songFiles/bensound-adventure.mp3",
+  "plays": 25
+}
+
+### 6. Actualizar una canción inexistente (404)
+PUT {{MicroserviceSongControllerV5_HostAddress}}/api/songs/999999
+Content-Type: application/json
+
+{
+  "songName": "No existe",
+  "songPath": "../songFiles/no-existe.mp3",
+  "plays": 1
+}
+
+### 7. Eliminar una canción (204)
+DELETE {{MicroserviceSongControllerV5_HostAddress}}/api/songs/7
+
+### 8. Eliminar una canción inexistente (404)
+DELETE {{MicroserviceSongControllerV5_HostAddress}}/api/songs/999999
+
+### 9. Caso de validación: nombre vacío y plays negativo (400)
+POST {{MicroserviceSongControllerV5_HostAddress}}/api/songs
+Content-Type: application/json
+
+{
+  "songName": "   ",
+  "songPath": "../songFiles/sin-nombre.mp3",
+  "plays": -1
+}
